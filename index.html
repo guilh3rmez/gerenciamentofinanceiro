@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Finanças</title>
+    <style>
+        /* Estilos básicos para deixar a aplicação apresentável */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .container { max-width: 400px; margin: 50px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2, h3 { text-align: center; color: #333; }
+        
+        /* Inputs e Botões */
+        input, select, button { width: 100%; margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; font-weight: bold; cursor: pointer; border: none; transition: background 0.3s; }
+        button:hover { background-color: #218838; }
+        
+        /* Lista de Transações */
+        ul { padding: 0; }
+        li { list-style: none; background: #fff; border-bottom: 1px solid #eee; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        li span { font-weight: bold; }
+        
+        /* Botão de Excluir (o Xzinho) */
+        li button { width: auto; padding: 2px 8px; margin-left: 10px; background: #dc3545; font-size: 12px; }
+        li button:hover { background: #c82333; }
+
+        /* Classes Dinâmicas (Adicionadas pelo JS) */
+        .despesa { border-right: 5px solid #dc3545; }
+        .receita { border-right: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Nova Transação</h2>
+        
+        <!-- Campos de Entrada -->
+        <input type="text" id="descricao" placeholder="Descrição (ex: Aluguel)">
+        <input type="number" id="valor" placeholder="Valor (ex: 100)">
+        <select id="tipo">
+            <option value="receita">Receita (+)</option>
+            <option value="despesa">Despesa (-)</option>
+        </select>
+        
+        <!-- Botão que dispara a função principal -->
+        <button onclick="adicionarTransacao()">Adicionar</button>
+
+        <h3>Extrato</h3>
+        <!-- A lista vazia onde o JS vai injetar os itens -->
+        <ul id="lista-transacoes"></ul>
+    </div>
+
+    <!-- O Portal: Linkando o arquivo JS -->
+    <script src="app.js"></script>
+</body>
+</html>
